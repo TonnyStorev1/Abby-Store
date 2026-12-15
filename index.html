@@ -41,6 +41,15 @@ h1 span{color:var(--pink-dark);font-style:italic}
 .lab p{font-size:13px;line-height:1.7;color:#795666;max-width:550px}
 .lab .stamp{font-family:'Playfair Display',serif;font-size:58px;color:#fff;background:#e99ab8;width:105px;height:105px;display:grid;place-items:center;border-radius:50%;flex-shrink:0}
 footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;color:#a58b96;font-size:10px;letter-spacing:1.5px}
+
+.suggestion-form{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:680px}
+.suggestion-form input,.suggestion-form textarea{width:100%;border:1px solid #e7b9ca;background:#fff9fb;padding:13px 14px;font:inherit;font-size:13px;color:var(--text);border-radius:4px;outline:none}
+.suggestion-form input:focus,.suggestion-form textarea:focus{border-color:var(--pink-dark)}
+.suggestion-form textarea{grid-column:1/-1;min-height:110px;resize:vertical}
+.suggestion-form button{justify-self:start;border:0;cursor:pointer;background:var(--text);color:#fff;padding:14px 22px;border-radius:4px;font-size:11px;font-weight:800;letter-spacing:1px}
+.suggestion-form .hint{grid-column:1/-1;margin:0;color:#795666;font-size:11px}
+@media(max-width:700px){.suggestion-form{grid-template-columns:1fr}.suggestion-form textarea,.suggestion-form .hint{grid-column:1}}
+
 @media(max-width:700px){.shell{padding:0 19px}header{height:auto;padding:20px 0;align-items:flex-start;gap:16px;flex-direction:column}nav{gap:20px}.hero{padding:50px 0 40px;grid-template-columns:1fr}.art{height:210px}.cards{grid-template-columns:1fr}.card{min-height:0}.card h3{margin-top:17px}.lab{padding:26px 22px}.lab .stamp{width:72px;height:72px;font-size:40px}.section-head{align-items:flex-start;gap:8px;flex-direction:column}}
 </style>
 </head>
@@ -73,9 +82,38 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
     </div>
   </section>
   <section class="lab" id="suggestions">
-    <div><div class="kicker">YOUR IDEAS MATTER</div><h2>Suggestions</h2><p>Comparte tus ideas y sugerencias para que Abby Store siga mejorando.</p></div>
+    <div>
+      <div class="kicker">YOUR IDEAS MATTER</div>
+      <h2>Suggestions</h2>
+      <p>¿Tienes una idea para Abby Store? Escríbenos y envíanos tu sugerencia directamente por WhatsApp.</p>
+      <form class="suggestion-form" id="suggestionForm">
+        <input type="text" id="suggestionName" placeholder="Your name (optional)" aria-label="Your name">
+        <input type="text" id="suggestionTopic" placeholder="Subject (optional)" aria-label="Subject">
+        <textarea id="suggestionText" placeholder="Write your suggestion here..." aria-label="Your suggestion" required></textarea>
+        <p class="hint">Al tocar SEND se abrirá WhatsApp para que puedas enviar tu mensaje.</p>
+        <button type="submit">SEND BY WHATSAPP ↗</button>
+      </form>
+    </div>
     <div class="stamp">S.</div>
   </section>
+  <script>
+    document.getElementById('suggestionForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const name = document.getElementById('suggestionName').value.trim();
+      const topic = document.getElementById('suggestionTopic').value.trim();
+      const suggestion = document.getElementById('suggestionText').value.trim();
+      if (!suggestion) return;
+      const lines = [
+        'Hola Abby Store, quiero enviar una sugerencia.',
+        name ? 'Nombre: ' + name : '',
+        topic ? 'Tema: ' + topic : '',
+        'Sugerencia: ' + suggestion
+      ].filter(Boolean);
+      const url = 'https://wa.me/12819605165?text=' + encodeURIComponent(lines.join('
+'));
+      window.open(url, '_blank', 'noopener');
+    });
+  </script>
 </main>
 <footer>ABBY STORE &nbsp;·&nbsp; MADE WITH LOVE</footer>
 </div>
