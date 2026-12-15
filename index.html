@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7b8d0">
+<title>Abby Store</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+:root{--bg:#fff9fb;--pink:#e98caf;--pink-dark:#bd5f83;--rose:#f8dce7;--text:#38232d;--muted:#927783;--line:#f1dce4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+.topline{height:5px;background:linear-gradient(90deg,#f5c4d7,#d9779c,#f7d9e5)}
+.shell{max-width:1120px;margin:auto;padding:0 28px}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{font-size:19px;font-weight:800;letter-spacing:1.8px}.logo b{color:var(--pink-dark)}
+.logo small{display:block;font-size:9px;letter-spacing:3px;color:var(--muted);font-weight:600;margin-top:3px}
+nav{display:flex;gap:28px}nav a{font-size:13px;color:var(--muted);text-decoration:none;font-weight:700}nav a:hover{color:var(--pink-dark)}
+.hero{padding:74px 0 65px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:35px}
+.kicker{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--pink-dark);font-weight:800}
+h1{font-family:'Playfair Display',serif;font-size:clamp(54px,8vw,88px);line-height:.98;letter-spacing:-3px;margin:18px 0;color:#482c39}
+h1 span{color:var(--pink-dark);font-style:italic}
+.hero p{max-width:450px;color:var(--muted);font-size:15px;line-height:1.8}
+.cta{display:inline-block;margin-top:17px;background:var(--text);color:white;padding:14px 22px;border-radius:4px;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.5px}
+.art{height:310px;border-radius:48% 48% 8px 8px;background:linear-gradient(145deg,#f9dce7,#efb4cb);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.art:before,.art:after{content:"";position:absolute;border:1px solid #fff9;border-radius:50%;width:230px;height:230px}
+.art:after{width:285px;height:285px}
+.artmark{font-family:'Playfair Display',serif;font-size:100px;color:#fff;z-index:1;font-style:italic;text-shadow:0 8px 25px #b65f8033}
+.section{padding:24px 0 65px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}
+.section-head h2{font-family:'Playfair Display',serif;font-size:34px;margin:8px 0 0}
+.section-head p{font-size:12px;color:var(--muted);margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:white;border:1px solid var(--line);padding:24px 22px 22px;min-height:205px;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 15px 35px #9f526515}
+.num{font-size:10px;color:var(--pink-dark);letter-spacing:2px;font-weight:800}
+.card h3{font-family:'Playfair Display',serif;font-size:24px;margin:26px 0 8px}
+.card p{font-size:12px;color:var(--muted);line-height:1.7;min-height:40px}
+.card a{display:inline-block;margin-top:9px;color:var(--pink-dark);font-size:11px;font-weight:800;text-decoration:none;letter-spacing:.7px}
+.lab{margin:0 0 70px;background:#f5d6e2;padding:34px 38px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.lab h2{font-family:'Playfair Display',serif;font-size:38px;margin:7px 0}
+.lab p{font-size:13px;line-height:1.7;color:#795666;max-width:550px}
+.lab .stamp{font-family:'Playfair Display',serif;font-size:58px;color:#fff;background:#e99ab8;width:105px;height:105px;display:grid;place-items:center;border-radius:50%;flex-shrink:0}
+footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;color:#a58b96;font-size:10px;letter-spacing:1.5px}
+@media(max-width:700px){.shell{padding:0 19px}header{height:auto;padding:20px 0;align-items:flex-start;gap:16px;flex-direction:column}nav{gap:20px}.hero{padding:50px 0 40px;grid-template-columns:1fr}.art{height:210px}.cards{grid-template-columns:1fr}.card{min-height:0}.card h3{margin-top:17px}.lab{padding:26px 22px}.lab .stamp{width:72px;height:72px;font-size:40px}.section-head{align-items:flex-start;gap:8px;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<div class="shell">
+<header>
+  <div class="logo">ABBY <b>STORE</b><small>THE PINK COLLECTION</small></div>
+  <nav><a href="#menu">MENÚ</a><a href="#visual-lab">VISUAL LAB</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <div class="kicker">Un mundo hecho a tu estilo</div>
+      <h1>Welcome to<br><span>Abby Store.</span></h1>
+      <p>Descubre nuestra colección digital. Explora las secciones, encuentra tus favoritos y vuelve pronto para conocer las novedades.</p>
+      <a class="cta" href="#menu">EXPLORAR TIENDA&nbsp; ↗</a>
+    </div>
+    <div class="art"><div class="artmark">A.</div></div>
+  </section>
+  <section class="section" id="menu">
+    <div class="section-head">
+      <div><div class="kicker">Descubre</div><h2>Explora el menú</h2></div>
+      <p>SELECCIONA UNA CATEGORÍA</p>
+    </div>
+    <div class="cards">
+      <article class="card"><div class="num">01 / COLLECTION</div><h3>Mis archivos</h3><p>Encuentra aquí los archivos y recursos disponibles.</p><a href="javascript:void(0)">VER COLECCIÓN ↗</a></article>
+      <article class="card"><div class="num">02 / NEW IN</div><h3>Novedades</h3><p>Conoce las últimas actualizaciones de Abby Store.</p><a href="javascript:void(0)">VER NOVEDADES ↗</a></article>
+      <article class="card"><div class="num">03 / PICKS</div><h3>Favoritos</h3><p>Una selección especial de productos destacados.</p><a href="javascript:void(0)">VER FAVORITOS ↗</a></article>
+    </div>
+  </section>
+  <section class="lab" id="visual-lab">
+    <div><div class="kicker">Creative department</div><h2>Visual Lab</h2><p>Un rincón para el diseño, las ideas y las próximas creaciones visuales. Muy pronto encontrarás más contenido aquí.</p></div>
+    <div class="stamp">V.</div>
+  </section>
+</main>
+<footer>ABBY STORE &nbsp;·&nbsp; MADE WITH LOVE</footer>
+</div>
+</body>
+</html>
