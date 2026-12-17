@@ -390,6 +390,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
   );
   const $ = id => document.getElementById(id);
   let signedInUser = null;
+  let signedInRole = null;
 
   function authStatus(message) { $("suggestion-auth-status").textContent = message; }
   function postStatus(message) { $("suggestion-post-status").textContent = message; }
@@ -399,12 +400,15 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
 
   async function updateSuggestionAuth(session) {
     signedInUser = session?.user || null;
+    signedInRole = null;
     $("suggestion-auth").hidden = !!signedInUser;
     $("suggestion-composer").hidden = !signedInUser;
     if (signedInUser) {
-      const { data } = await sb.from("profiles").select("username").eq("id", signedInUser.id).maybeSingle();
+      const { data, error } = await sb.from("profiles").select("username, role").eq("id", signedInUser.id).maybeSingle();
+      if (!error && data) signedInRole = data.role;
       $("suggestion-welcome").textContent = "Conectado como @" + (data?.username || signedInUser.email);
     }
+    await loadSuggestions();
   }
 
   $("suggestion-signup").addEventListener("click", async () => {
@@ -459,8 +463,28 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
         <b>${safe(item.title)}</b>
         <p>${safe(item.body)}</p>
         <small>Por @${safe(usernames[item.user_id] || "usuario")} · ${safe(new Date(item.created_at).toLocaleString())}</small>
+        ${signedInUser && signedInRole === "admin_principal" ? `<button class="suggestion-logout" type="button" data-delete-suggestion="${safe(item.id)}">Eliminar sugerencia</button>` : ""}
       </article>`).join("") || '<p class="hint">Todavía no hay sugerencias. ¡Sé la primera persona en compartir una idea!</p>';
   }
+
+  $("suggestion-feed").addEventListener("click", async event => {
+    const button = event.target.closest("[data-delete-suggestion]");
+    if (!button) return;
+    if (!signedInUser || signedInRole !== "admin_principal") {
+      postStatus("Solo el administrador principal puede eliminar sugerencias.");
+      return;
+    }
+    if (!confirm("¿Seguro que quieres eliminar esta sugerencia? Esta acción no se puede deshacer.")) return;
+    button.disabled = true;
+    const { error } = await sb.from("suggestions").delete().eq("id", button.dataset.deleteSuggestion);
+    button.disabled = false;
+    if (error) {
+      postStatus("No se pudo eliminar. Revisa que hayas aplicado el permiso de eliminación en Supabase.");
+      return;
+    }
+    postStatus("Sugerencia eliminada.");
+    await loadSuggestions();
+  });
 
   $("publish-suggestion").addEventListener("click", async () => {
     if (!signedInUser) { postStatus("Inicia sesión para publicar."); return; }
