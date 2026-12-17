@@ -95,7 +95,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
 <div class="shell">
 <header>
   <div class="logo">ABBY <b>STORE</b><small>YOUR FAVORITE STORE</small></div>
-  <nav><a href="#menu">MENÚ</a><a href="#suggestions">SUGGESTIONS</a><a href="#" id="admin-link">ADMIN</a></nav>
+  <nav><a href="#menu">MENÚ</a><a href="sugerencias.html">SUGERENCIAS</a><a href="#" id="admin-link">ADMIN</a></nav>
 </header>
 <main>
   <section class="hero">
@@ -118,46 +118,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
       <article class="card"><div class="num">03 / PICKS</div><h3>Favoritos</h3><p>Una selección especial de productos destacados.</p><a href="favoritos.html">VER FAVORITOS ↗</a></article>
     </div>
   </section>
-  <section class="lab" id="suggestions">
-    <div style="width:100%">
-      <div class="kicker">YOUR IDEAS MATTER</div>
-      <h2>Suggestions</h2>
-      <p>Regístrate o inicia sesión para compartir tus ideas con la comunidad de Abby Store.</p>
-      <div class="suggestion-account">
-        <div id="suggestion-auth">
-          <div class="suggestion-auth-grid">
-            <div>
-              <h3>Crear cuenta</h3>
-              <input id="suggestion-signup-username" placeholder="Username" maxlength="24" autocomplete="username">
-              <input id="suggestion-signup-email" type="email" placeholder="Correo electrónico" autocomplete="email">
-              <input id="suggestion-signup-password" type="password" placeholder="Contraseña (mínimo 6 caracteres)" autocomplete="new-password">
-              <button class="suggestion-submit" id="suggestion-signup" type="button">CREAR CUENTA</button>
-            </div>
-            <div>
-              <h3>Iniciar sesión</h3>
-              <input id="suggestion-login-email" type="email" placeholder="Correo electrónico" autocomplete="email">
-              <input id="suggestion-login-password" type="password" placeholder="Contraseña" autocomplete="current-password">
-              <button class="suggestion-submit" id="suggestion-login" type="button">ENTRAR</button>
-            </div>
-          </div>
-          <p id="suggestion-auth-status" class="hint" aria-live="polite">Necesitas una cuenta para publicar una sugerencia.</p>
-        </div>
-        <div id="suggestion-composer" hidden>
-          <p id="suggestion-welcome" class="hint"></p>
-          <input id="suggestion-subject" type="text" placeholder="Título de tu sugerencia" maxlength="100">
-          <textarea id="suggestion-body" placeholder="Escribe tu sugerencia aquí..." maxlength="1500" required></textarea>
-          <button class="suggestion-submit" id="publish-suggestion" type="button">PUBLICAR SUGERENCIA</button>
-          <button class="suggestion-logout" id="suggestion-logout" type="button">Cerrar sesión</button>
-          <p id="suggestion-post-status" class="hint" aria-live="polite"></p>
-        </div>
-      </div>
-      <div class="suggestion-feed">
-        <div class="suggestion-feed-head"><h3>Sugerencias de la comunidad</h3><span>ABBY STORE</span></div>
-        <div id="suggestion-feed" aria-live="polite"><p class="hint">Cargando sugerencias...</p></div>
-      </div>
-    </div>
-    <div class="stamp">S.</div>
-  </section>
+
 
 </main>
 <footer>ABBY STORE &nbsp;·&nbsp; MADE WITH LOVE</footer>
