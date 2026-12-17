@@ -138,6 +138,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
      <input id="login-email" type="email" placeholder="Correo electrónico" autocomplete="email">
      <input id="login-password" type="password" placeholder="Contraseña" autocomplete="current-password">
      <button class="admin-btn alt" id="login-button" type="button">Entrar</button>
+     <button class="admin-btn light" id="forgot-password-button" type="button">Olvidé mi contraseña</button>
     </section>
     <section class="admin-section">
      <h3>Crear cuenta</h3>
@@ -148,6 +149,14 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
     </section>
    </div>
    <div class="admin-status" id="auth-status" aria-live="polite">Conectando con Abby Store…</div>
+  </div>
+  <div id="password-reset-panel" hidden>
+   <h3>Crear nueva contraseña</h3>
+   <p>Escribe tu nueva contraseña y confírmala para recuperar el acceso.</p>
+   <input id="new-password" type="password" placeholder="Nueva contraseña (mínimo 6 caracteres)" autocomplete="new-password">
+   <input id="confirm-new-password" type="password" placeholder="Confirmar nueva contraseña" autocomplete="new-password">
+   <button class="admin-btn alt" id="save-new-password" type="button">Guardar contraseña</button>
+   <div class="admin-status" id="password-reset-status" aria-live="polite"></div>
   </div>
   <div id="admin-dashboard" hidden>
    <p id="welcome-user"></p>
@@ -193,9 +202,52 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
     modal.classList.add("open");
     $("admin-auth").hidden = false;
     $("admin-dashboard").hidden = true;
+    $("password-reset-panel").hidden = true;
     status("Inicia sesión o crea tu cuenta.");
   }
   function closePanel() { modal.classList.remove("open"); }
+
+  function showPasswordReset() {
+    modal.classList.add("open");
+    $("admin-auth").hidden = true;
+    $("admin-dashboard").hidden = true;
+    $("password-reset-panel").hidden = false;
+  }
+  function showAdminLogin() {
+    $("password-reset-panel").hidden = true;
+    $("admin-auth").hidden = false;
+    $("admin-dashboard").hidden = true;
+  }
+  $("forgot-password-button").addEventListener("click", async () => {
+    const email = $("login-email").value.trim();
+    if (!email) { status("Escribe tu correo en Iniciar sesión primero.", true); return; }
+    const button = $("forgot-password-button"); button.disabled = true;
+    try {
+      const { error } = await client.auth.resetPasswordForEmail(email, {
+        redirectTo: "https://tonnystorev1.github.io/Abby-Store/"
+      });
+      if (error) throw error;
+      status("Te enviamos un enlace para cambiar tu contraseña. Revisa tu correo.");
+    } catch (error) { status("No se pudo enviar el enlace: " + error.message, true); }
+    finally { button.disabled = false; }
+  });
+  $("save-new-password").addEventListener("click", async () => {
+    const password = $("new-password").value;
+    const confirm = $("confirm-new-password").value;
+    const output = $("password-reset-status");
+    if (password.length < 6) { output.textContent = "La contraseña debe tener al menos 6 caracteres."; return; }
+    if (password !== confirm) { output.textContent = "Las contraseñas no coinciden."; return; }
+    const button = $("save-new-password"); button.disabled = true;
+    try {
+      const { error } = await client.auth.updateUser({ password });
+      if (error) throw error;
+      output.textContent = "Contraseña actualizada. Ya puedes iniciar sesión.";
+      await client.auth.signOut();
+      showAdminLogin();
+      status("Contraseña actualizada. Inicia sesión con tu nueva contraseña.");
+    } catch (error) { output.textContent = "No se pudo cambiar la contraseña: " + error.message; }
+    finally { button.disabled = false; }
+  });
   $("admin-link").addEventListener("click", event => { event.preventDefault(); openPanel(); });
   $("admin-close").addEventListener("click", closePanel);
   modal.addEventListener("click", event => { if (event.target === modal) closePanel(); });
@@ -334,6 +386,10 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
   });
 
   client.auth.onAuthStateChange(async (event, session) => {
+    if (event === "PASSWORD_RECOVERY") {
+      showPasswordReset();
+      return;
+    }
     if (event === "SIGNED_IN" && session && !currentProfile) {
       try { await enterDashboard(session.user); }
       catch (error) { status("Error cargando tu perfil: " + error.message, true); }
