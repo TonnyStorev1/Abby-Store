@@ -53,12 +53,6 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
 @media(max-width:700px){.shell{padding:0 19px}header{height:auto;padding:20px 0;align-items:flex-start;gap:16px;flex-direction:column}nav{gap:20px}.hero{padding:50px 0 40px;grid-template-columns:1fr}.art{height:210px}.cards{grid-template-columns:1fr}.card{min-height:0}.card h3{margin-top:17px}.lab{padding:26px 22px}.lab .stamp{width:72px;height:72px;font-size:40px}.section-head{align-items:flex-start;gap:8px;flex-direction:column}}
 
 
-/* Extra visual gate for ADMIN (client-side only, not real security) */
-.admin-gate{display:none;position:fixed;inset:0;z-index:10000;background:#38232ddd;align-items:center;justify-content:center;padding:18px}
-.admin-gate.open{display:flex}.admin-gate-box{width:min(100%,380px);background:#fff9fb;border:1px solid #f1dce4;border-radius:18px;padding:25px;box-shadow:0 20px 60px #38232d66;text-align:center}
-.admin-gate-box h2{font-family:'Playfair Display',serif;color:#bd5f83;margin:0 0 8px}.admin-gate-box p{font-size:13px;color:#927783}
-.admin-gate-box input{width:100%;box-sizing:border-box;padding:13px;border:1px solid #e7b9ca;border-radius:8px;margin:8px 0 12px;font:inherit;background:#fff;color:#38232d}
-#admin-gate-error{min-height:18px;color:#b42355;font-size:12px;margin-top:8px}
 /* Demo admin panel */
 .admin-modal{display:none;position:fixed;inset:0;z-index:9999;background:#38232dcc;align-items:center;justify-content:center;padding:16px}
 .admin-modal.open{display:flex}.admin-box{background:#fff9fb;border:1px solid #f1dce4;border-radius:16px;padding:24px;width:min(100%,650px);max-height:90vh;overflow:auto;box-shadow:0 20px 60px #38232d55}
@@ -101,7 +95,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
 <div class="shell">
 <header>
   <div class="logo">ABBY <b>STORE</b><small>YOUR FAVORITE STORE</small></div>
-  <nav><a href="#menu">MENÚ</a><a href="sugerencias.html">SUGERENCIAS</a><a href="#" id="admin-link">ADMIN</a></nav>
+  <nav><a href="#menu">MENÚ</a><a href="#suggestions">SUGGESTIONS</a><a href="#" id="admin-link">ADMIN</a></nav>
 </header>
 <main>
   <section class="hero">
@@ -124,24 +118,49 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
       <article class="card"><div class="num">03 / PICKS</div><h3>Favoritos</h3><p>Una selección especial de productos destacados.</p><a href="favoritos.html">VER FAVORITOS ↗</a></article>
     </div>
   </section>
-
+  <section class="lab" id="suggestions">
+    <div style="width:100%">
+      <div class="kicker">YOUR IDEAS MATTER</div>
+      <h2>Suggestions</h2>
+      <p>Regístrate o inicia sesión para compartir tus ideas con la comunidad de Abby Store.</p>
+      <div class="suggestion-account">
+        <div id="suggestion-auth">
+          <div class="suggestion-auth-grid">
+            <div>
+              <h3>Crear cuenta</h3>
+              <input id="suggestion-signup-username" placeholder="Username" maxlength="24" autocomplete="username">
+              <input id="suggestion-signup-email" type="email" placeholder="Correo electrónico" autocomplete="email">
+              <input id="suggestion-signup-password" type="password" placeholder="Contraseña (mínimo 6 caracteres)" autocomplete="new-password">
+              <button class="suggestion-submit" id="suggestion-signup" type="button">CREAR CUENTA</button>
+            </div>
+            <div>
+              <h3>Iniciar sesión</h3>
+              <input id="suggestion-login-email" type="email" placeholder="Correo electrónico" autocomplete="email">
+              <input id="suggestion-login-password" type="password" placeholder="Contraseña" autocomplete="current-password">
+              <button class="suggestion-submit" id="suggestion-login" type="button">ENTRAR</button>
+            </div>
+          </div>
+          <p id="suggestion-auth-status" class="hint" aria-live="polite">Necesitas una cuenta para publicar una sugerencia.</p>
+        </div>
+        <div id="suggestion-composer" hidden>
+          <p id="suggestion-welcome" class="hint"></p>
+          <input id="suggestion-subject" type="text" placeholder="Título de tu sugerencia" maxlength="100">
+          <textarea id="suggestion-body" placeholder="Escribe tu sugerencia aquí..." maxlength="1500" required></textarea>
+          <button class="suggestion-submit" id="publish-suggestion" type="button">PUBLICAR SUGERENCIA</button>
+          <button class="suggestion-logout" id="suggestion-logout" type="button">Cerrar sesión</button>
+          <p id="suggestion-post-status" class="hint" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="suggestion-feed">
+        <div class="suggestion-feed-head"><h3>Sugerencias de la comunidad</h3><span>ABBY STORE</span></div>
+        <div id="suggestion-feed" aria-live="polite"><p class="hint">Cargando sugerencias...</p></div>
+      </div>
+    </div>
+    <div class="stamp">S.</div>
+  </section>
 
 </main>
 <footer>ABBY STORE &nbsp;·&nbsp; MADE WITH LOVE</footer>
-</div>
-
-<div class="admin-gate" id="admin-gate" role="dialog" aria-modal="true" aria-label="Contraseña adicional de ADMIN">
- <div class="admin-gate-box">
-  <div class="kicker">ABBY STORE</div>
-  <h2>Acceso ADMIN</h2>
-  <p>Ingresa la contraseña adicional para continuar.</p>
-  <form id="admin-gate-form">
-   <input id="admin-gate-password" type="password" placeholder="Contraseña de acceso" autocomplete="off" required>
-   <button class="admin-btn alt" type="submit">CONTINUAR</button>
-   <button class="admin-btn light" id="admin-gate-cancel" type="button">CANCELAR</button>
-  </form>
-  <div id="admin-gate-error" aria-live="polite"></div>
- </div>
 </div>
 
 <div class="admin-modal" id="admin-modal" role="dialog" aria-modal="true" aria-label="Panel de administración">
@@ -158,7 +177,6 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
      <input id="login-email" type="email" placeholder="Correo electrónico" autocomplete="email">
      <input id="login-password" type="password" placeholder="Contraseña" autocomplete="current-password">
      <button class="admin-btn alt" id="login-button" type="button">Entrar</button>
-     <button class="admin-btn light" id="forgot-password-button" type="button">Olvidé mi contraseña</button>
     </section>
     <section class="admin-section">
      <h3>Crear cuenta</h3>
@@ -169,14 +187,6 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
     </section>
    </div>
    <div class="admin-status" id="auth-status" aria-live="polite">Conectando con Abby Store…</div>
-  </div>
-  <div id="password-reset-panel" hidden>
-   <h3>Crear nueva contraseña</h3>
-   <p>Escribe tu nueva contraseña y confírmala para recuperar el acceso.</p>
-   <input id="new-password" type="password" placeholder="Nueva contraseña (mínimo 6 caracteres)" autocomplete="new-password">
-   <input id="confirm-new-password" type="password" placeholder="Confirmar nueva contraseña" autocomplete="new-password">
-   <button class="admin-btn alt" id="save-new-password" type="button">Guardar contraseña</button>
-   <div class="admin-status" id="password-reset-status" aria-live="polite"></div>
   </div>
   <div id="admin-dashboard" hidden>
    <p id="welcome-user"></p>
@@ -206,9 +216,6 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   const $ = id => document.getElementById(id);
   const modal = $("admin-modal");
-  // Cambia este texto por tu propia contraseña antes de publicar. Es solo una barrera visual.
-  const ADMIN_GATE_PASSWORD = "0880";
-  const adminGate = $("admin-gate");
   let currentUser = null;
   let currentProfile = null;
   let chatChannel = null;
@@ -225,74 +232,10 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
     modal.classList.add("open");
     $("admin-auth").hidden = false;
     $("admin-dashboard").hidden = true;
-    $("password-reset-panel").hidden = true;
     status("Inicia sesión o crea tu cuenta.");
   }
   function closePanel() { modal.classList.remove("open"); }
-
-  function showPasswordReset() {
-    modal.classList.add("open");
-    $("admin-auth").hidden = true;
-    $("admin-dashboard").hidden = true;
-    $("password-reset-panel").hidden = false;
-  }
-  function showAdminLogin() {
-    $("password-reset-panel").hidden = true;
-    $("admin-auth").hidden = false;
-    $("admin-dashboard").hidden = true;
-  }
-  $("forgot-password-button").addEventListener("click", async () => {
-    const email = $("login-email").value.trim();
-    if (!email) { status("Escribe tu correo en Iniciar sesión primero.", true); return; }
-    const button = $("forgot-password-button"); button.disabled = true;
-    try {
-      const { error } = await client.auth.resetPasswordForEmail(email, {
-        redirectTo: "https://tonnystorev1.github.io/Abby-Store/"
-      });
-      if (error) throw error;
-      status("Te enviamos un enlace para cambiar tu contraseña. Revisa tu correo.");
-    } catch (error) { status("No se pudo enviar el enlace: " + error.message, true); }
-    finally { button.disabled = false; }
-  });
-  $("save-new-password").addEventListener("click", async () => {
-    const password = $("new-password").value;
-    const confirm = $("confirm-new-password").value;
-    const output = $("password-reset-status");
-    if (password.length < 6) { output.textContent = "La contraseña debe tener al menos 6 caracteres."; return; }
-    if (password !== confirm) { output.textContent = "Las contraseñas no coinciden."; return; }
-    const button = $("save-new-password"); button.disabled = true;
-    try {
-      const { error } = await client.auth.updateUser({ password });
-      if (error) throw error;
-      output.textContent = "Contraseña actualizada. Ya puedes iniciar sesión.";
-      await client.auth.signOut();
-      showAdminLogin();
-      status("Contraseña actualizada. Inicia sesión con tu nueva contraseña.");
-    } catch (error) { output.textContent = "No se pudo cambiar la contraseña: " + error.message; }
-    finally { button.disabled = false; }
-  });
-  function closeAdminGate() {
-    adminGate.classList.remove("open");
-    $("admin-gate-password").value = "";
-    $("admin-gate-error").textContent = "";
-  }
-  $("admin-link").addEventListener("click", event => {
-    event.preventDefault();
-    adminGate.classList.add("open");
-    $("admin-gate-password").focus();
-  });
-  $("admin-gate-cancel").addEventListener("click", closeAdminGate);
-  adminGate.addEventListener("click", event => { if (event.target === adminGate) closeAdminGate(); });
-  $("admin-gate-form").addEventListener("submit", event => {
-    event.preventDefault();
-    if ($("admin-gate-password").value === ADMIN_GATE_PASSWORD) {
-      closeAdminGate();
-      openPanel();
-    } else {
-      $("admin-gate-error").textContent = "Contraseña incorrecta.";
-      $("admin-gate-password").select();
-    }
-  });
+  $("admin-link").addEventListener("click", event => { event.preventDefault(); openPanel(); });
   $("admin-close").addEventListener("click", closePanel);
   modal.addEventListener("click", event => { if (event.target === modal) closePanel(); });
 
@@ -430,10 +373,6 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
   });
 
   client.auth.onAuthStateChange(async (event, session) => {
-    if (event === "PASSWORD_RECOVERY") {
-      showPasswordReset();
-      return;
-    }
     if (event === "SIGNED_IN" && session && !currentProfile) {
       try { await enterDashboard(session.user); }
       catch (error) { status("Error cargando tu perfil: " + error.message, true); }
@@ -451,6 +390,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
   );
   const $ = id => document.getElementById(id);
   let signedInUser = null;
+  let signedInRole = null;
 
   function authStatus(message) { $("suggestion-auth-status").textContent = message; }
   function postStatus(message) { $("suggestion-post-status").textContent = message; }
@@ -460,12 +400,15 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
 
   async function updateSuggestionAuth(session) {
     signedInUser = session?.user || null;
+    signedInRole = null;
     $("suggestion-auth").hidden = !!signedInUser;
     $("suggestion-composer").hidden = !signedInUser;
     if (signedInUser) {
-      const { data } = await sb.from("profiles").select("username").eq("id", signedInUser.id).maybeSingle();
+      const { data, error } = await sb.from("profiles").select("username, role").eq("id", signedInUser.id).maybeSingle();
+      if (!error && data) signedInRole = data.role;
       $("suggestion-welcome").textContent = "Conectado como @" + (data?.username || signedInUser.email);
     }
+    await loadSuggestions();
   }
 
   $("suggestion-signup").addEventListener("click", async () => {
@@ -520,8 +463,28 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
         <b>${safe(item.title)}</b>
         <p>${safe(item.body)}</p>
         <small>Por @${safe(usernames[item.user_id] || "usuario")} · ${safe(new Date(item.created_at).toLocaleString())}</small>
+        ${signedInUser && signedInRole === "admin_principal" ? `<button class="suggestion-logout" type="button" data-delete-suggestion="${safe(item.id)}">Eliminar sugerencia</button>` : ""}
       </article>`).join("") || '<p class="hint">Todavía no hay sugerencias. ¡Sé la primera persona en compartir una idea!</p>';
   }
+
+  $("suggestion-feed").addEventListener("click", async event => {
+    const button = event.target.closest("[data-delete-suggestion]");
+    if (!button) return;
+    if (!signedInUser || signedInRole !== "admin_principal") {
+      postStatus("Solo el administrador principal puede eliminar sugerencias.");
+      return;
+    }
+    if (!confirm("¿Seguro que quieres eliminar esta sugerencia? Esta acción no se puede deshacer.")) return;
+    button.disabled = true;
+    const { error } = await sb.from("suggestions").delete().eq("id", button.dataset.deleteSuggestion);
+    button.disabled = false;
+    if (error) {
+      postStatus("No se pudo eliminar. Revisa que hayas aplicado el permiso de eliminación en Supabase.");
+      return;
+    }
+    postStatus("Sugerencia eliminada.");
+    await loadSuggestions();
+  });
 
   $("publish-suggestion").addEventListener("click", async () => {
     if (!signedInUser) { postStatus("Inicia sesión para publicar."); return; }
