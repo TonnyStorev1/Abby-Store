@@ -52,6 +52,26 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
 
 @media(max-width:700px){.shell{padding:0 19px}header{height:auto;padding:20px 0;align-items:flex-start;gap:16px;flex-direction:column}nav{gap:20px}.hero{padding:50px 0 40px;grid-template-columns:1fr}.art{height:210px}.cards{grid-template-columns:1fr}.card{min-height:0}.card h3{margin-top:17px}.lab{padding:26px 22px}.lab .stamp{width:72px;height:72px;font-size:40px}.section-head{align-items:flex-start;gap:8px;flex-direction:column}}
 
+
+/* Demo admin panel */
+.admin-modal{display:none;position:fixed;inset:0;z-index:9999;background:#38232dcc;align-items:center;justify-content:center;padding:16px}
+.admin-modal.open{display:flex}.admin-box{background:#fff9fb;border:1px solid #f1dce4;border-radius:16px;padding:24px;width:min(100%,650px);max-height:90vh;overflow:auto;box-shadow:0 20px 60px #38232d55}
+.admin-box h2{font-family:'Playfair Display',serif;color:#bd5f83;margin:0 0 8px}.admin-box p{color:#927783;font-size:13px;line-height:1.6}
+.admin-box input,.admin-box textarea{width:100%;padding:12px;border:1px solid #e7b9ca;border-radius:7px;margin:6px 0 10px;font:inherit;background:#fff;color:#38232d;-webkit-text-fill-color:#38232d;caret-color:#bd5f83}
+.admin-box input::placeholder,.admin-box textarea::placeholder{color:#927783;opacity:1}
+.admin-box input:focus,.admin-box textarea:focus{outline:2px solid #e98caf;border-color:#bd5f83}
+.admin-btn{border:0;background:#38232d;color:white;padding:11px 15px;border-radius:7px;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}.admin-btn.alt{background:#bd5f83}.admin-btn.light{background:#f8dce7;color:#66394d}
+.admin-row{border:1px solid #f1dce4;background:white;border-radius:9px;padding:10px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.admin-section{background:#fff;border:1px solid #f1dce4;border-radius:10px;padding:14px;margin-top:14px}
+#shared-chat{height:260px;overflow:auto;background:#fff9fb;border:1px solid #f1dce4;border-radius:8px;padding:9px;font-size:13px}
+.chat-msg{padding:8px 10px;background:#f8dce7;border-radius:8px;margin:6px 0;overflow-wrap:anywhere}.chat-msg b{color:#bd5f83}
+.admin-status{padding:10px 12px;background:#f8dce7;border-radius:8px;color:#66394d;font-size:12px;margin:10px 0}
+.admin-box select{width:100%;padding:11px;border:1px solid #e7b9ca;border-radius:7px;background:#fff;color:#38232d;font:inherit;margin:5px 0}
+.admin-box button:disabled{opacity:.55;cursor:not-allowed}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.auth-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.admin-grid{grid-template-columns:1fr}.admin-box{padding:17px}.admin-row{align-items:flex-start}}
+
 </style>
 </head>
 <body>
@@ -60,7 +80,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
 <div class="shell">
 <header>
   <div class="logo">ABBY <b>STORE</b><small>YOUR FAVORITE STORE</small></div>
-  <nav><a href="#menu">MENÚ</a><a href="#suggestions">SUGGESTIONS</a></nav>
+  <nav><a href="#menu">MENÚ</a><a href="#suggestions">SUGGESTIONS</a><a href="#" id="admin-link">ADMIN</a></nav>
 </header>
 <main>
   <section class="hero">
@@ -127,5 +147,224 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
 </main>
 <footer>ABBY STORE &nbsp;·&nbsp; MADE WITH LOVE</footer>
 </div>
+
+<div class="admin-modal" id="admin-modal" role="dialog" aria-modal="true" aria-label="Panel de administración">
+ <div class="admin-box">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+   <div><div class="kicker">ABBY STORE</div><h2>Panel ADMIN</h2></div>
+   <button class="admin-btn light" id="admin-close" type="button">Cerrar ✕</button>
+  </div>
+  <div id="admin-auth">
+   <p>Inicia sesión o crea tu cuenta. Cada cuenta conserva su acceso y su rango.</p>
+   <div class="auth-grid">
+    <section class="admin-section">
+     <h3>Iniciar sesión</h3>
+     <input id="login-email" type="email" placeholder="Correo electrónico" autocomplete="email">
+     <input id="login-password" type="password" placeholder="Contraseña" autocomplete="current-password">
+     <button class="admin-btn alt" id="login-button" type="button">Entrar</button>
+    </section>
+    <section class="admin-section">
+     <h3>Crear cuenta</h3>
+     <input id="signup-username" placeholder="Username" maxlength="24" autocomplete="username">
+     <input id="signup-email" type="email" placeholder="Correo electrónico" autocomplete="email">
+     <input id="signup-password" type="password" placeholder="Contraseña (mínimo 6 caracteres)" autocomplete="new-password">
+     <button class="admin-btn alt" id="signup-button" type="button">Crear cuenta</button>
+    </section>
+   </div>
+   <div class="admin-status" id="auth-status" aria-live="polite">Conectando con Abby Store…</div>
+  </div>
+  <div id="admin-dashboard" hidden>
+   <p id="welcome-user"></p>
+   <div class="admin-status" id="role-status"></div>
+   <div class="admin-grid">
+    <section class="admin-section" id="role-management" hidden>
+     <h3>Administrar rangos</h3>
+     <p>Solo el administrador principal puede asignar administradores. Los demás rangos tienen permisos limitados.</p>
+     <div id="member-list">Cargando cuentas…</div>
+    </section>
+    <section class="admin-section">
+     <h3>Chat del equipo</h3>
+     <div id="shared-chat" aria-live="polite"></div>
+     <input id="chat-text" placeholder="Escribe un mensaje..." maxlength="500">
+     <button class="admin-btn alt" id="send-chat" type="button">Enviar</button>
+    </section>
+   </div>
+   <button class="admin-btn light" id="admin-logout" type="button">Cerrar sesión</button>
+  </div>
+ </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  const SUPABASE_URL = "https://kwsxxhascyrkgwbonrzw.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_QLxNFNU349jnYOnNVPa6Fw_47tAJEPF";
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const $ = id => document.getElementById(id);
+  const modal = $("admin-modal");
+  let currentUser = null;
+  let currentProfile = null;
+  let chatChannel = null;
+  let refreshTimer = null;
+
+  function status(message, isError = false) {
+    const el = $("auth-status");
+    if (el) {
+      el.textContent = message;
+      el.style.background = isError ? "#f8dce7" : "#f8dce7";
+    }
+  }
+  function openPanel() {
+    modal.classList.add("open");
+    $("admin-auth").hidden = false;
+    $("admin-dashboard").hidden = true;
+    status("Inicia sesión o crea tu cuenta.");
+  }
+  function closePanel() { modal.classList.remove("open"); }
+  $("admin-link").addEventListener("click", event => { event.preventDefault(); openPanel(); });
+  $("admin-close").addEventListener("click", closePanel);
+  modal.addEventListener("click", event => { if (event.target === modal) closePanel(); });
+
+  async function loadProfile(user) {
+    const { data, error } = await client.from("profiles")
+      .select("id, username, role").eq("id", user.id).single();
+    if (error) throw error;
+    return data;
+  }
+
+  async function enterDashboard(user) {
+    currentUser = user;
+    currentProfile = await loadProfile(user);
+    $("admin-auth").hidden = true;
+    $("admin-dashboard").hidden = false;
+    $("welcome-user").textContent = "Sesión iniciada como @" + currentProfile.username;
+    $("role-status").textContent = "Tu rango: " + roleName(currentProfile.role);
+    $("role-management").hidden = !["admin_principal", "admin"].includes(currentProfile.role);
+    await loadChat();
+    if (chatChannel) await client.removeChannel(chatChannel);
+    chatChannel = client.channel("abby-store-chat")
+      .on("postgres_changes", { event: "*", schema: "public", table: "messages" }, () => loadChat())
+      .subscribe();
+    if (!$("role-management").hidden) await loadMembers();
+  }
+
+  function roleName(role) {
+    return ({admin_principal:"Administrador principal",admin:"Admin",moderador:"Moderador",soporte:"Soporte"})[role] || "Soporte";
+  }
+
+  $("signup-button").addEventListener("click", async () => {
+    const username = $("signup-username").value.trim();
+    const email = $("signup-email").value.trim();
+    const password = $("signup-password").value;
+    if (!username || !email || password.length < 6) {
+      status("Completa username, correo y una contraseña de al menos 6 caracteres.", true); return;
+    }
+    const button = $("signup-button"); button.disabled = true;
+    try {
+      const { data, error } = await client.auth.signUp({
+        email, password, options: { data: { username } }
+      });
+      if (error) throw error;
+      if (data.session) {
+        await enterDashboard(data.user);
+        status("Cuenta creada. Tu rango inicial es Soporte.");
+      } else {
+        status("Cuenta creada. Revisa tu correo para confirmar y luego inicia sesión.");
+      }
+    } catch (error) { status("No se pudo crear la cuenta: " + error.message, true); }
+    finally { button.disabled = false; }
+  });
+
+  $("login-button").addEventListener("click", async () => {
+    const email = $("login-email").value.trim();
+    const password = $("login-password").value;
+    if (!email || !password) { status("Escribe tu correo y contraseña.", true); return; }
+    const button = $("login-button"); button.disabled = true;
+    try {
+      const { data, error } = await client.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      await enterDashboard(data.user);
+    } catch (error) { status("No se pudo iniciar sesión: " + error.message, true); }
+    finally { button.disabled = false; }
+  });
+
+  async function loadChat() {
+    const { data, error } = await client.from("messages")
+      .select("id, user_id, content, created_at")
+      .order("created_at", { ascending: true }).limit(100);
+    if (error) { $("shared-chat").textContent = "Error cargando el chat: " + error.message; return; }
+    const ids = [...new Set((data || []).map(m => m.user_id))];
+    let names = {};
+    if (ids.length) {
+      const { data: profiles } = await client.from("profiles").select("id, username").in("id", ids);
+      (profiles || []).forEach(p => names[p.id] = p.username);
+    }
+    $("shared-chat").innerHTML = (data || []).map(m => {
+      const name = escapeHtml(names[m.user_id] || "Usuario");
+      const time = new Date(m.created_at).toLocaleString();
+      return `<div class="chat-msg"><b>${name}</b> · ${escapeHtml(time)}<br>${escapeHtml(m.content)}</div>`;
+    }).join("") || "<p>Aún no hay mensajes</p>";
+    $("shared-chat").scrollTop = $("shared-chat").scrollHeight;
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+
+  async function sendChat() {
+    const content = $("chat-text").value.trim();
+    if (!content || !currentUser) return;
+    $("send-chat").disabled = true;
+    const { error } = await client.from("messages").insert({ user_id: currentUser.id, content });
+    $("send-chat").disabled = false;
+    if (error) { $("role-status").textContent = "No se pudo enviar: " + error.message; return; }
+    $("chat-text").value = "";
+    await loadChat();
+  }
+  $("send-chat").addEventListener("click", sendChat);
+  $("chat-text").addEventListener("keydown", event => { if (event.key === "Enter") sendChat(); });
+
+  async function loadMembers() {
+    const { data, error } = await client.from("profiles").select("id, username, role").order("created_at");
+    const box = $("member-list");
+    if (error) { box.textContent = "No se pudieron cargar las cuentas: " + error.message; return; }
+    box.innerHTML = (data || []).map(member => {
+      const canManage = currentProfile.role === "admin_principal" &&
+        member.role !== "admin_principal" && member.id !== currentUser.id;
+      const roleOptions = ["soporte","moderador","admin"].map(role =>
+        `<option value="${role}" ${member.role === role ? "selected" : ""}>${roleName(role)}</option>`
+      ).join("");
+      return `<div class="admin-row"><div><b>${escapeHtml(member.username)}</b><br><small>${roleName(member.role)}</small></div>` +
+        (canManage ? `<div><select data-role-user="${member.id}">${roleOptions}</select><button class="admin-btn alt" data-save-role="${member.id}" type="button">Guardar</button></div>` : "") +
+        `</div>`;
+    }).join("") || "No hay cuentas todavía";
+    box.querySelectorAll("[data-save-role]").forEach(button => button.addEventListener("click", async () => {
+      const userId = button.dataset.saveRole;
+      const select = box.querySelector(`[data-role-user="${userId}"]`);
+      button.disabled = true;
+      const { error } = await client.rpc("set_member_role", { target_user_id: userId, new_role: select.value });
+      button.disabled = false;
+      if (error) { $("role-status").textContent = "No se pudo cambiar el rango: " + error.message; return; }
+      await loadMembers();
+      $("role-status").textContent = "Rango actualizado.";
+    }));
+  }
+
+  $("admin-logout").addEventListener("click", async () => {
+    if (chatChannel) { await client.removeChannel(chatChannel); chatChannel = null; }
+    await client.auth.signOut();
+    currentUser = null; currentProfile = null;
+    $("admin-dashboard").hidden = true; $("admin-auth").hidden = false;
+    status("Sesión cerrada.");
+  });
+
+  client.auth.onAuthStateChange(async (event, session) => {
+    if (event === "SIGNED_IN" && session && !currentProfile) {
+      try { await enterDashboard(session.user); }
+      catch (error) { status("Error cargando tu perfil: " + error.message, true); }
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
