@@ -207,7 +207,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
   const $ = id => document.getElementById(id);
   const modal = $("admin-modal");
   // Cambia este texto por tu propia contraseña antes de publicar. Es solo una barrera visual.
-  const ADMIN_GATE_PASSWORD = "CAMBIA_ESTA_CLAVE";
+  const ADMIN_GATE_PASSWORD = "0880";
   const adminGate = $("admin-gate");
   let currentUser = null;
   let currentProfile = null;
@@ -285,10 +285,6 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
   adminGate.addEventListener("click", event => { if (event.target === adminGate) closeAdminGate(); });
   $("admin-gate-form").addEventListener("submit", event => {
     event.preventDefault();
-    if (ADMIN_GATE_PASSWORD === "CAMBIA_ESTA_CLAVE") {
-      $("admin-gate-error").textContent = "Primero cambia CAMBIA_ESTA_CLAVE en el código por tu propia contraseña.";
-      return;
-    }
     if ($("admin-gate-password").value === ADMIN_GATE_PASSWORD) {
       closeAdminGate();
       openPanel();
