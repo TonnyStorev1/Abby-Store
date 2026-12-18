@@ -23,6 +23,12 @@ h1 span{color:#d77f9f;font-style:italic}
 footer{text-align:center;padding:0 0 30px;color:#805c6d;font-size:10px;letter-spacing:2px}
 @media(max-width:600px){main{padding:30px 0 50px}.panel{padding:55px 18px}}
 </style>
+
+<style id="abby-music-style">
+#abby-music-toggle{position:fixed;right:18px;bottom:18px;z-index:99999;border:1px solid #edbfd0;border-radius:999px;padding:12px 17px;background:#fff7fa;color:#87445f;box-shadow:0 6px 22px #6b29401c;font:700 13px Arial,sans-serif;cursor:pointer}
+#abby-music-toggle:hover{background:#fce8ef}
+</style>
+
 </head>
 <body>
 <div class="background" aria-hidden="true"></div>
@@ -36,5 +42,42 @@ footer{text-align:center;padding:0 0 30px;color:#805c6d;font-size:10px;letter-sp
 </section></main>
 <footer>MADE WITH LOVE · ABBY STORE</footer>
 </div>
+
+<audio id="abby-audio" preload="auto" loop src="4x4-omar-camacho.mp3"></audio>
+<button id="abby-music-toggle" type="button" aria-pressed="false">♫ Activar música</button>
+<script id="abby-music-script">
+(() => {
+  const audio = document.getElementById('abby-audio');
+  const button = document.getElementById('abby-music-toggle');
+  if (!audio || !button) return;
+  const KEY_TIME = 'abbyMusicTime';
+  const KEY_ON = 'abbyMusicOn';
+  const savedTime = Number(sessionStorage.getItem(KEY_TIME) || 0);
+  const wasOn = sessionStorage.getItem(KEY_ON) === '1';
+  if (savedTime > 0) { try { audio.currentTime = savedTime; } catch (_) {} }
+  const setState = (playing) => {
+    button.textContent = playing ? '♫ Apagar música' : '♫ Activar música';
+    button.setAttribute('aria-pressed', playing ? 'true' : 'false');
+  };
+  const save = () => {
+    try { sessionStorage.setItem(KEY_TIME, String(audio.currentTime || 0)); } catch (_) {}
+  };
+  audio.addEventListener('timeupdate', save);
+  window.addEventListener('pagehide', save);
+  audio.addEventListener('play', () => { sessionStorage.setItem(KEY_ON, '1'); setState(true); });
+  audio.addEventListener('pause', () => { sessionStorage.setItem(KEY_ON, '0'); setState(false); save(); });
+  button.addEventListener('click', async () => {
+    if (audio.paused) {
+      try { await audio.play(); setState(true); }
+      catch (_) { button.textContent = 'Toca para reproducir'; }
+    } else { audio.pause(); }
+  });
+  setState(false);
+  if (wasOn) {
+    audio.play().then(() => setState(true)).catch(() => { button.textContent = '♫ Continuar música'; });
+  }
+})();
+</script>
+
 </body>
 </html>
