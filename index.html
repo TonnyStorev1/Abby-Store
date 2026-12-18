@@ -424,5 +424,55 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
 
 
 
+
+<style>
+#abby-music-toggle{position:fixed;right:18px;bottom:18px;z-index:9999;border:1px solid #edbfd0;border-radius:999px;padding:12px 17px;background:#fff7fa;color:#87445f;box-shadow:0 6px 22px #6b29401c;font:700 13px inherit;cursor:pointer}
+#abby-music-toggle:hover{background:#fce8ef}
+</style>
+<button id="abby-music-toggle" type="button" aria-pressed="false">♫ Activar música</button>
+<script>
+(() => {
+  const button = document.getElementById('abby-music-toggle');
+  let audio = null, playing = false, timer = null, step = 0;
+  const melody = [659.25,587.33,523.25,587.33,659.25,659.25,659.25,0,587.33,587.33,587.33,0,659.25,783.99,783.99,0,659.25,587.33,523.25,587.33,659.25,659.25,659.25,659.25,587.33,587.33,659.25,587.33,523.25];
+  const chords = [[261.63,329.63,392.00],[220.00,261.63,329.63],[174.61,220.00,261.63],[196.00,246.94,293.66]];
+  function tone(freq, start, duration, volume, type='sine') {
+    const osc = audio.createOscillator(), gain = audio.createGain();
+    osc.type = type; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.linearRampToValueAtTime(volume, start + 0.06);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+    osc.connect(gain); gain.connect(audio.destination);
+    osc.start(start); osc.stop(start + duration + 0.03);
+  }
+  function playStep() {
+    if (!playing) return;
+    const now = audio.currentTime;
+    const note = melody[step % melody.length];
+    if (note) tone(note, now, 0.48, 0.035, 'triangle');
+    if (step % 4 === 0) {
+      const chord = chords[Math.floor(step / 4) % chords.length];
+      chord.forEach((f,i) => tone(f, now, 1.65, 0.012, 'sine'));
+    }
+    step++;
+  }
+  async function toggle() {
+    if (!playing) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) { button.textContent = 'Música no disponible'; return; }
+      if (!audio) audio = new AudioCtx();
+      await audio.resume();
+      playing = true; playStep(); timer = window.setInterval(playStep, 520);
+      button.textContent = '♫ Apagar música'; button.setAttribute('aria-pressed','true');
+    } else {
+      playing = false; window.clearInterval(timer); timer = null;
+      if (audio) await audio.suspend();
+      button.textContent = '♫ Activar música'; button.setAttribute('aria-pressed','false');
+    }
+  }
+  button.addEventListener('click', toggle);
+})();
+</script>
+
 </body>
 </html>
