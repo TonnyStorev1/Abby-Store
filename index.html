@@ -426,17 +426,20 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
 
 
 <style>
-#abby-spotify-player{position:fixed;right:16px;bottom:16px;z-index:9999;width:min(320px,calc(100vw - 32px));border-radius:14px;overflow:hidden;box-shadow:0 6px 22px #6b294033;background:#fff}
-#abby-spotify-player iframe{display:block;width:100%;height:152px;border:0}
-@media(max-width:480px){#abby-spotify-player{right:10px;bottom:10px;width:min(300px,calc(100vw - 20px))}}
+#abby-music-toggle{position:fixed;right:18px;bottom:18px;z-index:9999;border:1px solid #edbfd0;border-radius:999px;padding:12px 17px;background:#fff7fa;color:#87445f;box-shadow:0 6px 22px #6b29401c;font:700 13px inherit;cursor:pointer}
+#abby-music-toggle:hover{background:#fce8ef}
 </style>
-<div id="abby-spotify-player" aria-label="Reproductor de Spotify">
-  <iframe
-    src="https://open.spotify.com/embed/track/5SjLRpgI7LWFzy9ggSqlkO?utm_source=generator&theme=0"
-    title="Reproducir canción de Spotify"
-    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-    loading="lazy">
-  </iframe>
-</div>
+<button id="abby-music-toggle" type="button" aria-pressed="false">♫ Activar música</button>
+<script>
+(() => {
+  const button = document.getElementById('abby-music-toggle');
+  button.textContent = '♫ Escuchar música';
+  button.setAttribute('aria-label', 'Abrir canción en Spotify');
+  button.addEventListener('click', () => {
+    window.open('https://open.spotify.com/track/04hw9znPUYJavSYhw9FyoU', '_blank', 'noopener,noreferrer');
+  });
+})();
+</script>
+
 </body>
 </html>
