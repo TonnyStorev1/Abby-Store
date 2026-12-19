@@ -101,7 +101,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
 <div class="shell">
 <header>
   <div class="logo">ABBY <b>STORE</b><small>YOUR FAVORITE STORE</small></div>
-  <nav><a href="#menu">MENÚ</a><a href="#suggestions">SUGGESTIONS</a><a href="#" id="admin-link">ADMIN</a></nav>
+  <nav><a href="#menu">MENÚ</a><a href="#suggestions">SUGGESTIONS</a></nav>
 </header>
 <main>
   <section class="hero">
@@ -241,7 +241,8 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
     status("Inicia sesión o crea tu cuenta.");
   }
   function closePanel() { modal.classList.remove("open"); }
-  $("admin-link").addEventListener("click", event => { event.preventDefault(); openPanel(); });
+  const adminLink = $("admin-link");
+  if (adminLink) adminLink.addEventListener("click", event => { event.preventDefault(); openPanel(); });
   $("admin-close").addEventListener("click", closePanel);
   modal.addEventListener("click", event => { if (event.target === modal) closePanel(); });
 
