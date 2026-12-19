@@ -234,24 +234,27 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
     } catch (error) { output.textContent = "No se pudo cambiar la contraseña: " + error.message; }
     finally { button.disabled = false; }
   });
-  // Acceso discreto al panel: cinco toques sobre la imagen principal.
-  // La autenticación y los permisos siguen verificándose con Supabase.
-  const mascotImage = document.querySelector('img[alt="Personaje de fresa de Abby Store"]');
-  if (mascotImage) {
+  // Acceso discreto al panel: cinco toques rápidos sobre la imagen de la fresa.
+  // Se usa delegación en document para que funcione aunque la imagen esté dentro de otro elemento.
+  (() => {
     let mascotTaps = 0;
     let mascotTapTimer = null;
-    mascotImage.style.cursor = "pointer";
-    mascotImage.addEventListener("click", () => {
+    document.addEventListener("click", event => {
+      const image = event.target && event.target.closest
+        ? event.target.closest('img[alt="Personaje de fresa de Abby Store"]')
+        : null;
+      if (!image) return;
+
       mascotTaps += 1;
       clearTimeout(mascotTapTimer);
       if (mascotTaps >= 5) {
         mascotTaps = 0;
         openPanel();
-        return;
+      } else {
+        mascotTapTimer = setTimeout(() => { mascotTaps = 0; }, 4000);
       }
-      mascotTapTimer = setTimeout(() => { mascotTaps = 0; }, 3000);
-    });
-  }
+    }, true);
+  })();
   $("admin-close").addEventListener("click", closePanel);
   modal.addEventListener("click", event => { if (event.target === modal) closePanel(); });
 
