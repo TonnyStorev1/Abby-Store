@@ -48,7 +48,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
 
 /* Demo admin panel */
 .admin-modal{display:none;position:fixed;inset:0;z-index:9999;background:#38232dcc;align-items:center;justify-content:center;padding:16px}
-.admin-modal.open{display:flex}.admin-box{background:#fff9fb;border:1px solid #f1dce4;border-radius:16px;padding:24px;width:min(100%,650px);max-height:90vh;overflow:auto;box-shadow:0 20px 60px #38232d55}
+.admin-modal.open{display:flex}.admin-box{background:#fff9fb;border:1px solid #f1dce4;border-radius:16px;padding:24px;width:min(100%,940px);max-height:92vh;overflow:auto;box-shadow:0 20px 60px #38232d55}
 .admin-box h2{font-family:'Playfair Display',serif;color:#bd5f83;margin:0 0 8px}.admin-box p{color:#927783;font-size:13px;line-height:1.6}
 .admin-box input,.admin-box textarea{width:100%;padding:12px;border:1px solid #e7b9ca;border-radius:7px;margin:6px 0 10px;font:inherit;background:#fff;color:#38232d;-webkit-text-fill-color:#38232d;caret-color:#bd5f83}
 .admin-box input::placeholder,.admin-box textarea::placeholder{color:#927783;opacity:1}
@@ -60,6 +60,23 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
 .chat-msg{padding:8px 10px;background:#f8dce7;border-radius:8px;margin:6px 0;overflow-wrap:anywhere}.chat-msg b{color:#bd5f83}
 .admin-status{padding:10px 12px;background:#f8dce7;border-radius:8px;color:#66394d;font-size:12px;margin:10px 0}
 .admin-box select{width:100%;padding:11px;border:1px solid #e7b9ca;border-radius:7px;background:#fff;color:#38232d;font:inherit;margin:5px 0}
+
+.product-admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.product-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.product-form-grid label,.product-image-label{display:block;color:#704b5b;font-size:12px;font-weight:700;margin:5px 0}
+.product-form-grid input,.product-form-grid select,.product-form-grid textarea,.product-image-label input{box-sizing:border-box}
+.product-form-grid textarea{min-height:76px;resize:vertical}
+.product-available-line{display:flex;align-items:center;gap:9px;color:#704b5b;font-size:13px;margin:8px 0}
+.product-available-line input{width:auto;margin:0;accent-color:#bd5f83}
+.product-preview{display:block;max-width:150px;max-height:150px;object-fit:cover;border-radius:10px;border:1px solid #f1dce4;margin:6px 0 10px}
+.product-list-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.product-list-info{display:flex;align-items:center;gap:12px;min-width:220px;flex:1}
+.product-list-info img{width:58px;height:58px;object-fit:cover;border-radius:9px;border:1px solid #f1dce4;background:#fff}
+.product-list-info small{display:block;color:#927783;margin-top:3px}
+.product-actions{display:flex;gap:4px;flex-wrap:wrap}
+.product-actions .admin-btn{font-size:12px;padding:8px 10px}
+@media(max-width:600px){.product-form-grid{grid-template-columns:1fr}.product-actions{width:100%}.product-actions .admin-btn{flex:1}}
+
 .admin-box button:disabled{opacity:.55;cursor:not-allowed}
 .auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:600px){.auth-grid{grid-template-columns:1fr}}
@@ -147,6 +164,30 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
   <div id="admin-dashboard" hidden>
    <p id="welcome-user"></p>
    <div class="admin-status" id="role-status"></div>
+   <section class="admin-section" id="product-management" hidden>
+    <div class="product-admin-head">
+     <div><h3>Productos de la tienda</h3><p>Agrega productos, cambia precios, fotos y disponibilidad.</p></div>
+     <button class="admin-btn alt" id="product-new" type="button">＋ Nuevo producto</button>
+    </div>
+    <div id="product-form-wrap" hidden>
+     <input id="product-id" type="hidden">
+     <div class="product-form-grid">
+      <label>Nombre del producto<input id="product-name" maxlength="100" placeholder="Nombre del producto"></label>
+      <label>Categoría<input id="product-category" maxlength="50" placeholder="Postres, Favoritos..." value="Postres"></label>
+      <label>Precio<input id="product-price" type="number" min="0" step="0.01" placeholder="0.00"></label>
+      <label>Descripción<textarea id="product-description" maxlength="1000" placeholder="Describe el producto..."></textarea></label>
+     </div>
+     <label class="product-image-label">Foto del producto (archivo de imagen)<input id="product-image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+     <label class="product-image-label">O pega el enlace de una imagen<input id="product-image-url" type="url" placeholder="https://..." autocomplete="url"></label>
+     <img id="product-image-preview" class="product-preview" alt="Vista previa del producto" hidden>
+     <label class="product-available-line"><input id="product-available" type="checkbox" checked> Disponible en la tienda</label>
+     <button class="admin-btn alt" id="product-save" type="button">Guardar producto</button>
+     <button class="admin-btn light" id="product-cancel" type="button">Cancelar</button>
+     <div class="admin-status" id="product-form-status" aria-live="polite"></div>
+    </div>
+    <div id="product-list-status" class="admin-status" aria-live="polite">Cargando productos…</div>
+    <div id="product-list"></div>
+   </section>
    <div class="admin-grid">
     <section class="admin-section" id="role-management" hidden>
      <h3>Administrar rangos</h3>
@@ -181,7 +222,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
     const el = $("auth-status");
     if (el) {
       el.textContent = message;
-      el.style.background = isError ? "#f8dce7" : "#f8dce7";
+      el.style.background = isError ? "#f8dce7" : "#f2e8ee";
     }
   }
   function openPanel() {
@@ -282,7 +323,10 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
     $("admin-dashboard").hidden = false;
     $("welcome-user").textContent = "Sesión iniciada como @" + currentProfile.username;
     $("role-status").textContent = "Tu rango: " + roleName(currentProfile.role);
-    $("role-management").hidden = !["admin_principal", "admin"].includes(currentProfile.role);
+    const canManageStore = ["admin_principal", "admin"].includes(currentProfile.role);
+    $("role-management").hidden = !canManageStore;
+    $("product-management").hidden = !canManageStore;
+    if (canManageStore) await loadProducts();
     await loadChat();
     if (chatChannel) await client.removeChannel(chatChannel);
     chatChannel = client.channel("abby-store-chat")
@@ -292,7 +336,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
   }
 
   function roleName(role) {
-    return ({admin_principal:"Administrador principal",admin:"Admin",moderador:"Moderador",soporte:"Soporte"})[role] || "Soporte";
+    return ({admin_principal:"Administrador principal",admin:"Admin",moderador:"Moderador",soporte:"Soporte",cliente:"Cliente"})[role] || "Cliente";
   }
 
   $("signup-button").addEventListener("click", async () => {
@@ -310,7 +354,8 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
       if (error) throw error;
       if (data.session) {
         await enterDashboard(data.user);
-        status("Cuenta creada. Tu rango inicial es Soporte.");
+        if (!currentProfile) status("Cuenta creada. Tu cuenta es Cliente y no tiene acceso al panel administrativo.");
+        else status("Cuenta creada correctamente.");
       } else {
         status("Cuenta creada. Revisa tu correo para confirmar y luego inicia sesión.");
       }
@@ -393,10 +438,215 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
     }));
   }
 
+  let editingProduct = null;
+
+  function productStatus(message, isError = false) {
+    const box = $("product-form-status");
+    if (!box) return;
+    box.textContent = message;
+    box.style.background = isError ? "#f8dce7" : "#f2e8ee";
+  }
+
+  function safeImageUrl(value) {
+    const raw = String(value || "").trim();
+    if (!raw) return "";
+    try {
+      const url = new URL(raw, location.href);
+      return (url.protocol === "https:" || url.protocol === "http:") ? url.href : "";
+    } catch (_) { return ""; }
+  }
+
+  function showProductPreview(src) {
+    const preview = $("product-image-preview");
+    const safe = safeImageUrl(src);
+    if (!safe) {
+      preview.removeAttribute("src");
+      preview.hidden = true;
+      return;
+    }
+    preview.src = safe;
+    preview.hidden = false;
+  }
+
+  function resetProductForm() {
+    editingProduct = null;
+    $("product-id").value = "";
+    $("product-name").value = "";
+    $("product-category").value = "Postres";
+    $("product-price").value = "";
+    $("product-description").value = "";
+    $("product-image-file").value = "";
+    $("product-image-url").value = "";
+    $("product-available").checked = true;
+    showProductPreview("");
+    $("product-form-wrap").hidden = true;
+    productStatus("");
+    $("product-save").textContent = "Guardar producto";
+  }
+
+  async function loadProducts() {
+    const box = $("product-list");
+    const statusBox = $("product-list-status");
+    statusBox.textContent = "Cargando productos…";
+    const { data, error } = await client.from("products")
+      .select("id,name,description,category,price,image_url,available,created_at")
+      .order("created_at", { ascending: false });
+    if (error) {
+      statusBox.textContent = "No se pudieron cargar los productos: " + error.message;
+      box.innerHTML = "";
+      return;
+    }
+    statusBox.textContent = (data || []).length
+      ? `Productos registrados: ${(data || []).length}`
+      : "Todavía no hay productos. Pulsa Nuevo producto para agregar el primero.";
+    box.innerHTML = (data || []).map(product => {
+      const image = safeImageUrl(product.image_url);
+      const imageHtml = image
+        ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(product.name)}" loading="lazy">`
+        : `<div style="width:58px;height:58px;border-radius:9px;background:#f8dce7;display:grid;place-items:center;color:#bd5f83;font-size:11px">Sin foto</div>`;
+      const price = Number(product.price || 0).toFixed(2);
+      return `<div class="admin-row product-list-row">
+        <div class="product-list-info">${imageHtml}<div><b>${escapeHtml(product.name)}</b>
+        <small>${escapeHtml(product.category || "Sin categoría")} · $${price}</small>
+        <small>${product.available ? "Disponible" : "No disponible"}</small></div></div>
+        <div class="product-actions">
+          <button class="admin-btn light" data-product-edit="${escapeHtml(product.id)}" type="button">Editar</button>
+          <button class="admin-btn light" data-product-toggle="${escapeHtml(product.id)}" type="button">${product.available ? "Ocultar" : "Publicar"}</button>
+          <button class="admin-btn" data-product-delete="${escapeHtml(product.id)}" type="button">Eliminar</button>
+        </div>
+      </div>`;
+    }).join("");
+
+    box.querySelectorAll("[data-product-edit]").forEach(button => button.addEventListener("click", () => {
+      const product = (data || []).find(item => item.id === button.dataset.productEdit);
+      if (!product) return;
+      editingProduct = product;
+      $("product-id").value = product.id;
+      $("product-name").value = product.name || "";
+      $("product-category").value = product.category || "Postres";
+      $("product-price").value = Number(product.price || 0).toFixed(2);
+      $("product-description").value = product.description || "";
+      $("product-image-file").value = "";
+      $("product-image-url").value = product.image_url || "";
+      $("product-available").checked = Boolean(product.available);
+      showProductPreview(product.image_url);
+      $("product-form-wrap").hidden = false;
+      $("product-save").textContent = "Guardar cambios";
+      productStatus("Editando: " + product.name);
+      $("product-form-wrap").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }));
+
+    box.querySelectorAll("[data-product-toggle]").forEach(button => button.addEventListener("click", async () => {
+      const product = (data || []).find(item => item.id === button.dataset.productToggle);
+      if (!product) return;
+      button.disabled = true;
+      const { error } = await client.from("products").update({ available: !product.available }).eq("id", product.id);
+      button.disabled = false;
+      if (error) { status("No se pudo cambiar la disponibilidad: " + error.message, true); return; }
+      await loadProducts();
+    }));
+
+    box.querySelectorAll("[data-product-delete]").forEach(button => button.addEventListener("click", async () => {
+      const product = (data || []).find(item => item.id === button.dataset.productDelete);
+      if (!product || !confirm(`¿Eliminar el producto "${product.name}"?`)) return;
+      button.disabled = true;
+      // Remove the optional Storage image; product deletion can proceed even if no file exists.
+      await client.storage.from("abby-products").remove([`${product.id}/cover`]);
+      const { error } = await client.from("products").delete().eq("id", product.id);
+      button.disabled = false;
+      if (error) { status("No se pudo eliminar el producto: " + error.message, true); return; }
+      await loadProducts();
+    }));
+  }
+
+  $("product-new").addEventListener("click", () => {
+    resetProductForm();
+    $("product-form-wrap").hidden = false;
+    $("product-name").focus();
+  });
+  $("product-cancel").addEventListener("click", resetProductForm);
+  $("product-image-url").addEventListener("input", () => showProductPreview($("product-image-url").value));
+  $("product-image-file").addEventListener("change", () => {
+    const file = $("product-image-file").files && $("product-image-file").files[0];
+    if (file) {
+      const localUrl = URL.createObjectURL(file);
+      const preview = $("product-image-preview");
+      preview.src = localUrl;
+      preview.hidden = false;
+    }
+  });
+
+  $("product-save").addEventListener("click", async () => {
+    const name = $("product-name").value.trim();
+    const category = $("product-category").value.trim() || "Postres";
+    const price = Number($("product-price").value);
+    const description = $("product-description").value.trim();
+    const imageUrlInput = $("product-image-url").value.trim();
+    const file = $("product-image-file").files && $("product-image-file").files[0];
+    if (!name) { productStatus("Escribe el nombre del producto.", true); return; }
+    if (!Number.isFinite(price) || price < 0) { productStatus("Escribe un precio válido.", true); return; }
+    if (imageUrlInput && !safeImageUrl(imageUrlInput)) { productStatus("El enlace de imagen debe comenzar con http:// o https://.", true); return; }
+    if (file && !["image/jpeg", "image/png", "image/webp", "image/gif"].includes(file.type)) { productStatus("Usa una imagen JPG, PNG, WEBP o GIF.", true); return; }
+    if (file && file.size > 8 * 1024 * 1024) { productStatus("La imagen debe pesar menos de 8 MB.", true); return; }
+
+    const button = $("product-save");
+    button.disabled = true;
+    button.textContent = "Guardando…";
+    try {
+      const payload = {
+        name, category, price, description,
+        image_url: imageUrlInput || (editingProduct ? editingProduct.image_url : null),
+        available: $("product-available").checked
+      };
+      let saved;
+      if (editingProduct) {
+        const { data, error } = await client.from("products").update(payload)
+          .eq("id", editingProduct.id)
+          .select("id,name,description,category,price,image_url,available").single();
+        if (error) throw error;
+        saved = data;
+      } else {
+        const { data, error } = await client.from("products").insert(payload)
+          .select("id,name,description,category,price,image_url,available").single();
+        if (error) throw error;
+        saved = data;
+        editingProduct = saved;
+        $("product-id").value = saved.id;
+      }
+
+      if (file) {
+        const path = `${saved.id}/cover`;
+        const { error: uploadError } = await client.storage.from("abby-products").upload(path, file, {
+          upsert: true, contentType: file.type, cacheControl: "3600"
+        });
+        if (uploadError) {
+          throw new Error("El producto se guardó, pero la foto no se pudo subir. Revisa la configuración del almacenamiento: " + uploadError.message);
+        }
+        const { data: publicImage } = client.storage.from("abby-products").getPublicUrl(path);
+        const { data: updated, error: imageUpdateError } = await client.from("products")
+          .update({ image_url: publicImage.publicUrl }).eq("id", saved.id)
+          .select("id,name,description,category,price,image_url,available").single();
+        if (imageUpdateError) throw imageUpdateError;
+        saved = updated;
+      }
+
+      productStatus("Producto guardado correctamente.");
+      resetProductForm();
+      await loadProducts();
+      $("product-list-status").textContent = "Producto guardado: " + saved.name;
+    } catch (error) {
+      productStatus("No se pudo guardar: " + error.message, true);
+    } finally {
+      button.disabled = false;
+      button.textContent = editingProduct ? "Guardar cambios" : "Guardar producto";
+    }
+  });
+
   $("admin-logout").addEventListener("click", async () => {
     if (chatChannel) { await client.removeChannel(chatChannel); chatChannel = null; }
     await client.auth.signOut();
     currentUser = null; currentProfile = null;
+    resetProductForm();
     $("admin-dashboard").hidden = true; $("admin-auth").hidden = false;
     status("Sesión cerrada.");
   });

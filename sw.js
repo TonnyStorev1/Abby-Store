@@ -1,4 +1,4 @@
-const CACHE_NAME = "abby-store-v2";
+const CACHE_NAME = "abby-store-v3";
 const APP_FILES = [
   "./",
   "./index.html",
