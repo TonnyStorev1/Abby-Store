@@ -81,7 +81,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
 <div class="shell">
 <header>
   <div class="logo">ABBY <b>STORE</b><small>YOUR FAVORITE STORE</small></div>
-  <nav><a href="#menu">MENÚ</a><a href="sugerencias.html">SUGERENCIAS</a><a href="#" id="admin-link">ADMIN</a></nav>
+  <nav><a href="#menu">MENÚ</a><a href="sugerencias.html">SUGERENCIAS</a></nav>
 </header>
 <main>
   <section class="hero">
@@ -234,12 +234,6 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
     } catch (error) { output.textContent = "No se pudo cambiar la contraseña: " + error.message; }
     finally { button.disabled = false; }
   });
-  // El acceso se valida con la sesión y el rol real de Supabase, no con una clave fija en el HTML.
-  $("admin-link").addEventListener("click", event => {
-    event.preventDefault();
-    openPanel();
-  });
-
   // Acceso discreto al panel: cinco toques sobre la imagen principal.
   // La autenticación y los permisos siguen verificándose con Supabase.
   const mascotImage = document.querySelector('img[alt="Personaje de fresa de Abby Store"]');
@@ -255,7 +249,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
         openPanel();
         return;
       }
-      mascotTapTimer = setTimeout(() => { mascotTaps = 0; }, 2500);
+      mascotTapTimer = setTimeout(() => { mascotTaps = 0; }, 3000);
     });
   }
   $("admin-close").addEventListener("click", closePanel);
