@@ -275,26 +275,38 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;text-align:center;co
     } catch (error) { output.textContent = "No se pudo cambiar la contraseña: " + error.message; }
     finally { button.disabled = false; }
   });
-  // Acceso discreto al panel: cinco toques rápidos sobre la imagen de la fresa.
-  // Se usa delegación en document para que funcione aunque la imagen esté dentro de otro elemento.
+  // Acceso secreto: cinco toques sobre la imagen de la fresa.
+  // pointerdown funciona en mouse y pantallas tactiles; click de teclado mantiene accesibilidad.
   (() => {
     let mascotTaps = 0;
     let mascotTapTimer = null;
-    document.addEventListener("click", event => {
-      const image = event.target && event.target.closest
-        ? event.target.closest('img[alt="Personaje de fresa de Abby Store"]')
-        : null;
-      if (!image) return;
+    const mascotImage = document.querySelector('.art img[alt="Personaje de fresa de Abby Store"]')
+      || document.querySelector('img[alt="Personaje de fresa de Abby Store"]');
 
+    if (!mascotImage) return;
+    mascotImage.style.cursor = 'pointer';
+    mascotImage.style.touchAction = 'manipulation';
+    mascotImage.title = 'Toca cinco veces';
+
+    const countTap = () => {
       mascotTaps += 1;
       clearTimeout(mascotTapTimer);
       if (mascotTaps >= 5) {
         mascotTaps = 0;
         openPanel();
       } else {
-        mascotTapTimer = setTimeout(() => { mascotTaps = 0; }, 4000);
+        mascotTapTimer = setTimeout(() => { mascotTaps = 0; }, 8000);
       }
-    }, true);
+    };
+
+    mascotImage.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      countTap();
+    });
+    mascotImage.addEventListener('click', event => {
+      // Clicks generados por teclado tienen detail=0; mouse/touch ya se cuentan por pointerdown.
+      if (event.detail === 0) countTap();
+    });
   })();
   $("admin-close").addEventListener("click", closePanel);
   modal.addEventListener("click", event => { if (event.target === modal) closePanel(); });
